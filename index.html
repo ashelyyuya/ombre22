@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Studio Calendar">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmciIGN4PSI0MCUiIGN5PSIzMCUiIHI9IjgwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmNWYwZWEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZGNlOGVjIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJibG9iMSIgY3g9IjMwJSIgY3k9IjI4JSIgcj0iNTUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2YwZThjOCIgc3RvcC1vcGFjaXR5PSIwLjc1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2YwZThjOCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJibG9iMiIgY3g9Ijc1JSIgY3k9IjQyJSIgcj0iNDUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2E4YzRjYyIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2E4YzRjYyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJibG9iMyIgY3g9IjUwJSIgY3k9IjgwJSIgcj0iMzAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzlhYWZhOCIgc3RvcC1vcGFjaXR5PSIwLjM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzlhYWZhOCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxlbGxpcHNlIGN4PSI1NSIgY3k9IjU4IiByeD0iNzIiIHJ5PSI2MCIgZmlsbD0idXJsKCNibG9iMSkiLz4KICA8ZWxsaXBzZSBjeD0iMTI4IiBjeT0iNzgiIHJ4PSI1OCIgcnk9IjQ4IiBmaWxsPSJ1cmwoI2Jsb2IyKSIvPgogIDxlbGxpcHNlIGN4PSI5MCIgY3k9IjE0OCIgcng9IjUwIiByeT0iMzYiIGZpbGw9InVybCgjYmxvYjMpIi8+CiAgPHRleHQgeD0iOTAiIHk9IjEwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSIzMDAiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjNGEzYTM4IiBvcGFjaXR5PSIwLjg4Ij5DYWxlbmRhcjwvdGV4dD4KICA8dGV4dCB4PSI5MCIgeT0iMTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjMwMCIgbGV0dGVyLXNwYWNpbmc9IjUiIGZpbGw9IiM4YzgwN2MiIG9wYWNpdHk9IjAuNzUiPlNUVURJTzwvdGV4dD4KPC9zdmc+">
+<title>美業行事曆</title>
+
+<!-- Firebase Compat SDK (v9 compat = works as inline script, no bundler needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<style>
+:root{
+  --cream:#f5f0ea;--warm-white:#faf8f4;
+  --rose-deep:#8c4040;--rose-mid:#b06060;--rose-light:#e8d0cc;
+  --blue-mist:#a8c4cc;--sage:#9aafa8;
+  --amber-bg:rgba(200,168,112,0.14);
+  --text-dark:#3a3330;--text-mid:#7a6e6a;--text-light:#b0a8a4;
+  --border:#ddd8d2;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;}
+body{font-family:-apple-system,'Helvetica Neue',sans-serif;font-weight:300;background:var(--warm-white);color:var(--text-dark);overscroll-behavior:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;max-width:100vw;}
+
+/* ─── LOADING OVERLAY ─── */
+.loading-overlay{position:fixed;inset:0;background:var(--warm-white);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;}
+.loading-spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--rose-deep);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:12px;color:var(--text-light);letter-spacing:.08em;}
+
+/* ─── LOCK ─── */
+.lock-wrap{position:fixed;inset:0;background:var(--warm-white);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:200;padding:32px 24px;}
+.blob{position:fixed;pointer-events:none;border-radius:50%;}
+.blob1{top:-60px;left:-40px;width:260px;height:260px;background:radial-gradient(ellipse,rgba(240,232,200,.6) 0%,transparent 70%);}
+.blob2{bottom:60px;right:-30px;width:220px;height:220px;background:radial-gradient(ellipse,rgba(168,196,204,.45) 0%,transparent 70%);}
+.lock-logo{font-family:Georgia,serif;font-size:26px;font-weight:300;letter-spacing:.12em;color:var(--text-dark);margin-bottom:4px;position:relative;z-index:1;}
+.lock-sub{font-size:10px;color:var(--text-light);letter-spacing:.12em;margin-bottom:36px;position:relative;z-index:1;}
+.lock-card{width:100%;max-width:320px;background:rgba(250,248,244,.96);border:1px solid var(--border);border-radius:20px;padding:24px 20px 20px;position:relative;z-index:1;}
+.lock-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-light);margin-bottom:14px;text-align:center;}
+.pick-list{display:flex;flex-direction:column;gap:7px;}
+.pick-btn{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--warm-white);cursor:pointer;width:100%;text-align:left;transition:background .1s;}
+.pick-btn:active{background:var(--cream);}
+.pick-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pick-name{font-size:13px;font-weight:300;color:var(--text-dark);flex:1;}
+.role-pill{font-size:9px;padding:2px 7px;border-radius:8px;font-weight:400;letter-spacing:.03em;flex-shrink:0;}
+.role-admin{background:var(--amber-bg);color:#7a5c28;}
+.role-staff{background:rgba(154,175,168,.18);color:#3a5a54;}
+/* PIN */
+.pin-dots{display:flex;gap:14px;justify-content:center;margin-bottom:24px;}
+.pin-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--border);transition:background .15s,border-color .15s;}
+.pin-dot.filled{background:var(--rose-deep);border-color:var(--rose-deep);}
+.pin-dot.err{background:var(--rose-mid);border-color:var(--rose-mid);animation:shake .3s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.pin-key{height:54px;border-radius:12px;border:1px solid var(--border);background:var(--warm-white);font-family:Georgia,serif;font-size:22px;font-weight:300;color:var(--text-dark);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-user-select:none;user-select:none;transition:background .1s;}
+.pin-key:active{background:var(--cream);}
+.pin-key.del{font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:13px;color:var(--text-light);}
+.pin-key.empty{border:none;background:none;pointer-events:none;}
+.pin-back{margin-top:12px;width:100%;background:none;border:none;font-size:11px;color:var(--text-light);cursor:pointer;padding:6px;letter-spacing:.05em;}
+.pin-err{font-size:11px;color:var(--rose-mid);text-align:center;margin-top:8px;min-height:16px;}
+
+/* ─── APP ─── */
+.app{width:100%;max-width:430px;margin:0 auto;height:100vh;display:flex;flex-direction:column;overflow:hidden;position:relative;overscroll-behavior:none;}
+.app-blob1{position:fixed;top:-60px;left:-40px;width:260px;height:260px;background:radial-gradient(ellipse,rgba(240,232,200,.55) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.app-blob2{position:fixed;top:80px;right:-30px;width:200px;height:200px;background:radial-gradient(ellipse,rgba(168,196,204,.4) 0%,transparent 70%);pointer-events:none;z-index:0;}
+/* header */
+.hdr{position:relative;z-index:5;padding:13px 14px 9px;background:rgba(250,248,244,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);flex-shrink:0;}
+.hdr-r1{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;}
+.salon-nm{font-family:Georgia,serif;font-size:19px;font-weight:300;letter-spacing:.08em;color:var(--text-dark);}
+.uinfo{display:flex;align-items:center;gap:7px;}
+.uavatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:400;color:#fff;flex-shrink:0;}
+.unm{font-size:12px;font-weight:300;color:var(--text-mid);}
+.logout-btn{font-size:10px;color:var(--text-light);background:none;border:1px solid var(--border);border-radius:20px;padding:2px 8px;cursor:pointer;}
+.hdr-r2{display:flex;align-items:center;justify-content:space-between;}
+.nav-mo{display:flex;align-items:center;gap:10px;}
+.nav-btn{width:27px;height:27px;border:1px solid var(--border);border-radius:50%;background:var(--warm-white);color:var(--text-mid);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mo-lbl{font-family:Georgia,serif;font-size:17px;font-weight:300;letter-spacing:.05em;color:var(--text-dark);min-width:78px;text-align:center;}
+.sf-wrap{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:200px;}
+.sf-chip{font-size:10px;font-weight:300;padding:3px 8px;border-radius:20px;border:1px solid var(--border);background:var(--warm-white);color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all .1s;}
+.sf-chip.active{background:var(--rose-deep);color:#f5f0ea;border-color:var(--rose-deep);}
+.mgr-btn{font-size:10px;color:var(--text-light);background:none;border:1px solid var(--border);border-radius:20px;padding:3px 8px;cursor:pointer;}
+/* weekdays */
+.wdays{display:grid;grid-template-columns:repeat(7,1fr);padding:5px 8px 1px;flex-shrink:0;position:relative;z-index:4;background:var(--warm-white);}
+.wd{text-align:center;font-size:10px;color:var(--text-light);padding:3px 0;font-weight:400;letter-spacing:.05em;}
+.wd.sun{color:var(--rose-mid);}.wd.sat{color:var(--blue-mist);}
+/* scroll */
+.scroll-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative;z-index:3;touch-action:pan-y;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 6px 4px;gap:2px;}
+.day-cell{height:58px;min-height:unset;border-radius:8px;padding:3px;cursor:pointer;border:1.5px solid transparent;transition:background .12s,border-color .12s;overflow:hidden;}
+.day-cell:active{background:rgba(140,64,64,.04);}
+.day-cell.other{opacity:.25;}
+.day-cell.today .dn-inner{background:var(--rose-deep);color:#faf8f4;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
+.day-cell.sel{border-color:var(--rose-deep);background:rgba(140,64,64,.04);}
+.day-num{font-size:11px;font-weight:400;width:20px;height:20px;display:flex;align-items:center;justify-content:center;margin-bottom:1px;}
+.day-num.sun{color:var(--rose-mid);}.day-num.sat{color:var(--blue-mist);}
+.dn-inner{width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
+.ac{font-size:7.5px;padding:1px 3px;border-radius:3px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5;font-weight:400;}
+.ac-more{font-size:7.5px;color:var(--text-light);padding-left:2px;}
+/* panel */
+.day-panel{padding:12px 13px 4px;border-top:1px solid var(--border);background:rgba(250,248,244,.6);}
+.panel-title{font-family:Georgia,serif;font-size:14px;font-weight:300;color:var(--text-mid);margin-bottom:9px;letter-spacing:.05em;}
+.appt-list{display:flex;flex-direction:column;gap:6px;padding-bottom:80px;}
+.appt-card{display:flex;align-items:stretch;gap:10px;padding:10px 11px;background:rgba(250,248,244,.92);border:1px solid var(--border);border-radius:12px;}
+.a-bar{width:3px;border-radius:2px;flex-shrink:0;align-self:stretch;min-height:28px;}
+.a-info{flex:1;min-width:0;}
+.a-name{font-size:13px;font-weight:400;color:var(--text-dark);display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.a-meta{font-size:11px;color:var(--text-light);margin-top:2px;font-weight:300;}
+.priv-badge{font-size:9px;padding:1px 6px;border-radius:8px;background:var(--rose-light);color:var(--rose-deep);font-weight:400;flex-shrink:0;}
+.staff-sm{font-size:10px;color:var(--text-light);font-weight:300;}
+.a-acts{display:flex;gap:1px;align-items:center;flex-shrink:0;}
+.ic-btn{background:none;border:none;cursor:pointer;color:var(--text-light);padding:6px;border-radius:8px;font-size:14px;line-height:1;transition:background .1s,color .1s;}
+.ic-btn:active{background:var(--cream);color:var(--text-dark);}
+.ic-btn.del:active{color:var(--rose-deep);}
+.empty-st{font-size:14px;font-weight:300;color:var(--text-light);text-align:center;padding:22px 0;font-family:Georgia,serif;font-style:italic;letter-spacing:.05em;}
+/* fab */
+.fab{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:var(--rose-deep);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#faf8f4;font-size:24px;font-weight:300;box-shadow:0 4px 20px rgba(140,64,64,.28);z-index:50;}
+/* modal */
+.mbg{position:fixed;inset:0;background:rgba(58,51,48,.3);display:flex;align-items:flex-end;justify-content:center;z-index:100;}
+.modal{background:var(--warm-white);border-radius:20px 20px 0 0;padding:0 0 36px;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.m-handle{width:36px;height:3px;background:var(--border);border-radius:2px;margin:13px auto 0;}
+.m-head{padding:13px 17px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--warm-white);z-index:2;}
+.m-title{font-family:Georgia,serif;font-size:17px;font-weight:300;color:var(--text-dark);letter-spacing:.05em;}
+.m-body{padding:15px 17px 0;}
+.fr{margin-bottom:12px;}
+.fl{font-size:10px;font-weight:400;color:var(--text-light);margin-bottom:4px;display:block;letter-spacing:.08em;text-transform:uppercase;}
+.fi{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:14px;font-weight:300;background:var(--warm-white);color:var(--text-dark);outline:none;transition:border-color .15s;-webkit-appearance:none;}
+.fi:focus{border-color:var(--rose-mid);}
+.fi:disabled{opacity:.5;background:var(--cream);}
+.t-row{display:flex;gap:8px;}.t-row .fr{flex:1;}
+.color-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.cpick{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2px solid transparent;position:relative;flex-shrink:0;transition:outline .1s;}
+.cpick.sel{outline:2px solid var(--text-mid);outline-offset:2px;}
+.cpick.ro{pointer-events:none;opacity:.5;}
+.tgl-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;}
+.tgl-txt{flex:1;}
+.tgl-nm{font-size:13px;font-weight:300;color:var(--text-dark);}
+.tgl-sub{font-size:10px;color:var(--text-light);margin-top:1px;font-weight:300;}
+.tgl{width:44px;height:26px;border-radius:13px;background:var(--border);border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;}
+.tgl.on{background:var(--sage);}
+.tgl-thumb{position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:2px;left:2px;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.tgl.on .tgl-thumb{left:20px;}
+.tgl:disabled{opacity:.4;cursor:default;}
+.m-btns{display:flex;gap:8px;padding:16px 17px 0;}
+.btn-cancel{flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:none;cursor:pointer;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:13px;font-weight:300;color:var(--text-mid);}
+.btn-save{flex:2;padding:11px;border:none;border-radius:12px;background:var(--rose-deep);color:#faf8f4;cursor:pointer;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:13px;font-weight:400;letter-spacing:.05em;}
+.btn-del{flex:1;padding:11px;border:1px solid var(--rose-mid);border-radius:12px;background:none;cursor:pointer;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:13px;font-weight:300;color:var(--rose-deep);}
+/* notice */
+.notice{display:flex;align-items:flex-start;gap:9px;padding:10px 13px;border-radius:10px;margin-bottom:13px;font-size:11px;font-weight:300;line-height:1.6;background:rgba(168,196,204,.2);color:#3a5a6a;border:1px solid rgba(168,196,204,.4);}
+/* perm table */
+.ptbl{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:14px;}
+.ptbl th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light);font-weight:400;padding:6px 10px;border-bottom:1px solid var(--border);text-align:left;}
+.ptbl td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text-mid);}
+.ptbl tr:last-child td{border-bottom:none;}
+.pok{color:var(--sage);font-size:13px;}.pno{color:var(--rose-mid);font-size:13px;}
+/* manage */
+.msec{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.msec-ttl{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light);padding:9px 12px 7px;background:var(--cream);font-weight:400;border-bottom:1px solid var(--border);}
+.si{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--warm-white);flex-wrap:wrap;}
+.si:last-child{border-bottom:none;}
+.si-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.si-nm{flex:1;font-size:13px;font-weight:300;color:var(--text-dark);min-width:40px;}
+.si-pin{font-size:10px;color:var(--text-light);letter-spacing:.08em;flex-shrink:0;}
+.abt{font-size:10px;color:var(--text-light);background:none;border:1px solid var(--border);border-radius:6px;cursor:pointer;padding:3px 7px;white-space:nowrap;}
+.sadd{display:flex;gap:6px;padding:10px 12px;background:var(--cream);flex-wrap:wrap;}
+.ai{flex:1;min-width:60px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:13px;font-weight:300;background:var(--warm-white);color:var(--text-dark);outline:none;-webkit-appearance:none;}
+.pin-ai{width:60px;padding:7px 8px;border:1px solid var(--border);border-radius:8px;font-family:Georgia,serif;font-size:14px;letter-spacing:.12em;background:var(--warm-white);color:var(--text-dark);outline:none;-webkit-appearance:none;text-align:center;}
+.rs{padding:7px 8px;border:1px solid var(--border);border-radius:8px;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:12px;font-weight:300;background:var(--warm-white);color:var(--text-dark);outline:none;-webkit-appearance:none;cursor:pointer;}
+.add-btn{padding:7px 12px;border:none;border-radius:8px;background:var(--sage);color:#fff;cursor:pointer;font-family:-apple-system,'Helvetica Neue',sans-serif;font-size:12px;font-weight:300;white-space:nowrap;}
+.fhint{font-size:10px;color:var(--text-light);padding:7px 12px;background:var(--cream);line-height:1.6;border-top:1px solid var(--border);}
+.sdiv{height:1px;background:var(--border);margin:5px 0 12px;}
+.chpin-note{font-size:11px;color:var(--text-light);line-height:1.7;margin-bottom:13px;font-weight:300;}
+/* service selector */
+.svc-cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.svc-cat{font-size:11px;padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--warm-white);color:var(--text-mid);cursor:pointer;white-space:nowrap;transition:all .1s;}
+.svc-cat.active{background:var(--rose-deep);color:#f5f0ea;border-color:var(--rose-deep);}
+.svc-custom{margin-top:8px;}
+/* sync indicator */
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--sage);display:inline-block;margin-left:4px;flex-shrink:0;}
+.sync-dot.err{background:var(--rose-mid);}
+/* shift quick picker */
+.shift-picker{padding:10px 13px 4px;border-bottom:1px solid var(--border);}
+.shift-picker-title{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:8px;font-weight:400;}
+.shift-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.shift-btn{display:flex;flex-direction:column;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--warm-white);cursor:pointer;min-width:70px;transition:all .1s;}
+.shift-btn:active{background:var(--cream);}
+.shift-btn-name{font-size:11px;font-weight:400;color:var(--text-dark);margin-bottom:2px;}
+.shift-btn-time{font-size:9px;color:var(--text-light);letter-spacing:.02em;}
+.shift-btn-manual{border-style:dashed;color:var(--text-light);}
+.shift-btn-manual .shift-btn-name{color:var(--text-light);}
+/* shift manage in manage modal */
+.shift-item{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--warm-white);}
+.shift-item:last-child{border-bottom:none;}
+.shift-item-name{flex:1;font-size:13px;font-weight:300;color:var(--text-dark);}
+.shift-item-time{font-size:11px;color:var(--text-light);flex-shrink:0;}
+.shift-add-row{display:flex;gap:6px;padding:10px 12px;background:var(--cream);flex-wrap:wrap;align-items:center;}
+.shift-name-in{flex:1;min-width:60px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--warm-white);color:var(--text-dark);outline:none;-webkit-appearance:none;}
+.shift-time-in{width:82px;padding:7px 8px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--warm-white);color:var(--text-dark);outline:none;-webkit-appearance:none;}
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay" class="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-txt">連接中…</div>
+</div>
+
+<!-- LOCK -->
+<div id="lock-wrap" class="lock-wrap" style="display:none">
+  <div class="blob blob1"></div><div class="blob blob2"></div>
+  <div class="lock-logo">Studio Calendar</div>
+  <div class="lock-sub">美業行事曆</div>
+  <div class="lock-card">
+    <div id="step-choose">
+      <div class="lock-label">請選擇您的身份</div>
+      <div class="pick-list" id="pick-list"></div>
+    </div>
+    <div id="step-pin" style="display:none">
+      <div class="lock-label" id="pin-label">請輸入 PIN 碼</div>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="pin-grid" id="pin-grid"></div>
+      <div class="pin-err" id="pin-err"></div>
+      <button class="pin-back" onclick="backToChoose()">返回選擇身份</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;width:100%;max-width:430px;margin:0 auto;height:100vh;flex-direction:column;overflow:hidden;position:relative;">
+  <div class="app-blob1"></div><div class="app-blob2"></div>
+  <div class="hdr">
+    <div class="hdr-r1">
+      <span class="salon-nm">Studio Calendar</span>
+      <div class="uinfo">
+        <div class="uavatar" id="uavatar"></div>
+        <span class="unm" id="unm"></span>
+        <span class="role-pill" id="urole"></span>
+        <span class="sync-dot" id="sync-dot" title="即時同步中"></span>
+        <button class="logout-btn" onclick="logout()">登出</button>
+      </div>
+    </div>
+    <div class="hdr-r2">
+      <div class="nav-mo">
+        <button class="nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+        <span class="mo-lbl" id="mo-lbl"></span>
+        <button class="nav-btn" onclick="changeMonth(1)">&#8250;</button>
+      </div>
+      <div class="sf-wrap" id="sf-wrap"></div>
+    </div>
+  </div>
+  <div class="wdays">
+    <div class="wd">一</div><div class="wd">二</div><div class="wd">三</div>
+    <div class="wd">四</div><div class="wd">五</div><div class="wd sat">六</div><div class="wd sun">日</div>
+  </div>
+  <div class="scroll-body">
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="day-panel">
+      <div class="panel-title" id="panel-title">選擇日期查看預約</div>
+      <!-- SHIFT QUICK PICKER -->
+      <div class="shift-picker" id="shift-picker" style="display:none">
+        <div class="shift-picker-title">快速新增排班</div>
+        <div class="shift-btns" id="shift-btns"></div>
+      </div>
+      <div class="appt-list" id="appt-list"></div>
+    </div>
+  </div>
+</div>
+
+<button class="fab" id="fab" style="display:none" onclick="fabClick()">+</button>
+
+<!-- APPT MODAL -->
+<div class="mbg" id="appt-modal" style="display:none" onclick="if(event.target===this)closeAppt()">
+<div class="modal" onclick="event.stopPropagation()">
+  <div class="m-handle"></div>
+  <div class="m-head"><div class="m-title" id="appt-title">新增預約</div></div>
+  <div class="m-body">
+    <div id="ro-notice" class="notice" style="display:none">
+      &#9432;&nbsp; 此為其他成員的預約，您只能查看，無法編輯。
+    </div>
+    <div class="fr"><label class="fl">客人姓名</label><input class="fi" id="f-client" placeholder="姓名"></div>
+    <div class="fr">
+      <label class="fl">服務類別</label>
+      <div class="svc-cats" id="svc-cats"></div>
+      <div class="svc-custom" id="svc-custom" style="display:none">
+        <input class="fi" id="f-custom-svc" placeholder="輸入服務名稱">
+      </div>
+    </div>
+    <div class="fr"><label class="fl">日期</label><input class="fi" id="f-date" type="date"></div>
+    <div class="t-row">
+      <div class="fr"><label class="fl">開始</label><input class="fi" id="f-start" type="time"></div>
+      <div class="fr"><label class="fl">結束</label><input class="fi" id="f-end" type="time"></div>
+    </div>
+    <div class="fr"><label class="fl">負責人員</label><select class="fi" id="f-staff"></select></div>
+    <div class="fr">
+      <label class="fl" style="margin-bottom:5px;display:block">顏色標記</label>
+      <div class="color-grid" id="cpicks"></div>
+    </div>
+    <div class="fr"><label class="fl">備註</label><input class="fi" id="f-note" placeholder="過敏、特殊需求、消費記錄…"></div>
+    <div class="fr">
+      <div class="tgl-row">
+        <div class="tgl-txt">
+          <div class="tgl-nm">私人行程</div>
+          <div class="tgl-sub">僅自己可見，他人完全隱藏</div>
+        </div>
+        <button class="tgl" id="priv-tgl" onclick="togglePriv()"><div class="tgl-thumb"></div></button>
+      </div>
+    </div>
+  </div>
+  <div class="m-btns">
+    <button class="btn-cancel" onclick="closeAppt()">關閉</button>
+    <button class="btn-del" id="appt-del" onclick="deleteFromModal()" style="display:none">刪除</button>
+    <button class="btn-save" id="appt-save" onclick="saveAppt()">儲存</button>
+  </div>
+</div>
+</div>
+
+<!-- MANAGE MODAL -->
+<div class="mbg" id="mgr-modal" style="display:none" onclick="if(event.target===this)closeMgr()">
+<div class="modal" onclick="event.stopPropagation()">
+  <div class="m-handle"></div>
+  <div class="m-head"><div class="m-title">成員與權限管理</div></div>
+  <div class="m-body">
+    <table class="ptbl">
+      <tr><th>權限項目</th><th>管理員</th><th>員工</th></tr>
+      <tr><td>查看公開預約</td><td><span class="pok">&#10003;</span></td><td><span class="pok">&#10003;</span></td></tr>
+      <tr><td>查看自己私人行程</td><td><span class="pok">&#10003;</span></td><td><span class="pok">&#10003;</span></td></tr>
+      <tr><td>查看他人私人行程</td><td><span class="pno">&#10005;</span></td><td><span class="pno">&#10005;</span></td></tr>
+      <tr><td>編輯自己的預約</td><td><span class="pok">&#10003;</span></td><td><span class="pok">&#10003;</span></td></tr>
+      <tr><td>編輯他人的預約</td><td><span class="pok">&#10003;</span></td><td><span class="pno">&#10005;</span></td></tr>
+      <tr><td>管理成員名單</td><td><span class="pok">&#10003;</span></td><td><span class="pno">&#10005;</span></td></tr>
+    </table>
+    <div class="msec">
+      <div class="msec-ttl">成員名單</div>
+      <div id="staff-manage-list"></div>
+      <div class="sadd">
+        <input class="ai" id="new-nm" placeholder="姓名">
+        <input class="pin-ai" id="new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="PIN">
+        <select class="rs" id="new-role">
+          <option value="staff">員工</option>
+          <option value="admin">管理員</option>
+        </select>
+        <button class="add-btn" onclick="addStaff()">新增</button>
+      </div>
+      <div class="fhint">PIN 為 4 位數字；留空免密碼。角色可隨時變更。</div>
+    </div>
+    <div class="sdiv"></div>
+    <div class="msec">
+      <div class="msec-ttl">輪班時段設定</div>
+      <div id="shift-manage-list"></div>
+      <div class="shift-add-row">
+        <input class="shift-name-in" id="new-shift-name" placeholder="班別名稱（如早班）">
+        <input class="shift-time-in" id="new-shift-start" type="time" placeholder="開始">
+        <input class="shift-time-in" id="new-shift-end" type="time" placeholder="結束">
+        <button class="add-btn" onclick="addShift()">新增</button>
+      </div>
+      <div class="fhint">設定後可在點選日期時快速帶入時間。</div>
+    </div>
+    <div class="sdiv"></div>
+    <p style="font-size:11px;color:var(--text-light);font-weight:300;line-height:1.7;padding-bottom:6px">移除成員不影響其現有預約記錄。</p>
+  </div>
+  <div class="m-btns"><button class="btn-save" onclick="closeMgr()" style="flex:1">完成</button></div>
+</div>
+</div>
+
+<!-- RENAME MODAL -->
+<div class="mbg" id="rename-modal" style="display:none" onclick="if(event.target===this)closeRename()">
+<div class="modal" onclick="event.stopPropagation()">
+  <div class="m-handle"></div>
+  <div class="m-head"><div class="m-title" id="rename-title">更改名稱</div></div>
+  <div class="m-body">
+    <p class="chpin-note">名稱更改後，該成員所有現有預約紀錄將同步更新。</p>
+    <div class="fr"><label class="fl">新名稱</label><input class="fi" id="rename-input" placeholder="輸入新名稱"></div>
+    <div class="pin-err" id="rename-err"></div>
+  </div>
+  <div class="m-btns">
+    <button class="btn-cancel" onclick="closeRename()">取消</button>
+    <button class="btn-save" onclick="saveRename()">儲存</button>
+  </div>
+</div>
+</div>
+
+<!-- CHPIN MODAL -->
+<div class="mbg" id="chpin-modal" style="display:none" onclick="if(event.target===this)closeChpin()">
+<div class="modal" onclick="event.stopPropagation()">
+  <div class="m-handle"></div>
+  <div class="m-head"><div class="m-title" id="chpin-title">修改 PIN 碼</div></div>
+  <div class="m-body">
+    <p class="chpin-note">輸入目前 PIN 驗證後才能更換。新 PIN 留空代表取消 PIN 保護。</p>
+    <div class="fr"><label class="fl">目前 PIN</label><input class="fi" id="chpin-old" type="password" maxlength="4" inputmode="numeric" placeholder="未設定可留空"></div>
+    <div class="fr"><label class="fl">新 PIN（留空 = 取消保護）</label><input class="fi" id="chpin-new" type="password" maxlength="4" inputmode="numeric" placeholder="4 位數字"></div>
+    <div class="pin-err" id="chpin-err"></div>
+  </div>
+  <div class="m-btns">
+    <button class="btn-cancel" onclick="closeChpin()">取消</button>
+    <button class="btn-save" onclick="saveChpin()">儲存</button>
+  </div>
+</div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div class="mbg" id="del-modal" style="display:none" onclick="if(event.target===this)closeDelModal()">
+<div class="modal" onclick="event.stopPropagation()">
+  <div class="m-handle"></div>
+  <div class="m-head"><div class="m-title">確認刪除</div></div>
+  <div class="m-body">
+    <p style="font-size:13px;color:var(--text-mid);font-weight:300;line-height:1.7;padding-bottom:4px;" id="del-msg">確定要刪除這筆預約？</p>
+  </div>
+  <div class="m-btns">
+    <button class="btn-cancel" onclick="closeDelModal()">取消</button>
+    <button class="btn-del" onclick="confirmDel()" style="flex:2;border:none;background:var(--rose-deep);color:#faf8f4;">確認刪除</button>
+  </div>
+</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// FIREBASE INIT
+// ═══════════════════════════════════════════════════
+const firebaseConfig={
+  apiKey:"AIzaSyBG0o0wuSjAj__4I9NS7UlYSPG1g8aQmfk",
+  authDomain:"ombre-calendar.firebaseapp.com",
+  projectId:"ombre-calendar",
+  storageBucket:"ombre-calendar.firebasestorage.app",
+  messagingSenderId:"125017193180",
+  appId:"1:125017193180:web:a945a88cc03179db315219",
+  measurementId:"G-QC7EXW4QCH"
+};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+const colAppts=db.collection('appointments');
+const colStaff=db.collection('staff');
+const colShifts=db.collection('shifts');
+
+// ═══════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════
+const COLORS=[
+  {hex:'#8c4040',bg:'rgba(140,64,64,0.13)',text:'#6a2a2a',label:'玫瑰紅'},
+  {hex:'#c8a030',bg:'rgba(200,160,48,0.15)',text:'#7a5c10',label:'琥珀黃'},
+  {hex:'#3a7abf',bg:'rgba(58,122,191,0.13)',text:'#1a3f6a',label:'寶藍'},
+  {hex:'#4a9e6e',bg:'rgba(74,158,110,0.13)',text:'#1e5c3a',label:'翠綠'},
+  {hex:'#8b5bbf',bg:'rgba(139,91,191,0.13)',text:'#4a2478',label:'紫羅蘭'},
+  {hex:'#c06820',bg:'rgba(192,104,32,0.13)',text:'#7a3e0a',label:'橙'},
+  {hex:'#3a9eb0',bg:'rgba(58,158,176,0.13)',text:'#1a5c6a',label:'青藍'},
+  {hex:'#888780',bg:'rgba(136,135,128,0.15)',text:'#4a4a44',label:'暖灰'},
+];
+const AV=['#8c4040','#7a9ca4','#9aafa8','#c8a870','#b06060','#7a8aaa','#a09070','#c08080'];
+const SVC_KEYS=['手部美甲','足部美甲','熱蠟除毛','睫毛管理'];
+const DEF_STAFF=[
+  {id:'s1',name:'管理員',pin:'0000',role:'admin'},
+  {id:'s2',name:'小玲',pin:'1234',role:'staff'},
+  {id:'s3',name:'小雯',pin:'2345',role:'staff'},
+  {id:'s4',name:'小琪',pin:'3456',role:'staff'},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let staffList=[];   // [{id(firestoreDoc), name, pin, role}]
+let appts=[];       // [{id(firestoreDoc), client, service, date, start, end, staff, color, note, private}]
+let unsubAppts=null;
+
+const today=new Date();
+let curY=today.getFullYear(),curM=today.getMonth();
+let selDate=null,actStaff='all';
+let curUser=null,curRole=null;
+let selColor=0,isPriv=false,editId=null,isRO=false;
+let pinTarget=null,pinBuf='';
+let chpinTarget=null,renameTarget=null;
+let selCat=null,pendingDelId=null;
+let shifts=[]; // [{id, name, start, end}]
+
+// ═══════════════════════════════════════════════════
+// PERMISSIONS
+// ═══════════════════════════════════════════════════
+const canSee=a=>a.private?a.staff===curUser:true;
+const canEdit=a=>curRole==='admin'||a.staff===curUser;
+
+// ═══════════════════════════════════════════════════
+// SHIFTS
+// ═══════════════════════════════════════════════════
+async function loadShifts(){
+  const snap=await colShifts.orderBy('order').get().catch(()=>null);
+  if(snap&&!snap.empty){
+    shifts=snap.docs.map(d=>({id:d.id,...d.data()}));
+  } else {
+    // seed default shifts
+    const defaults=[
+      {name:'早班',start:'10:00',end:'13:00',order:0},
+      {name:'午班',start:'14:00',end:'17:00',order:1},
+      {name:'晚班',start:'17:30',end:'20:30',order:2},
+    ];
+    const batch=db.batch();
+    const ids=[];
+    defaults.forEach((s,i)=>{
+      const ref=colShifts.doc();
+      batch.set(ref,s);
+      ids.push({id:ref.id,...s});
+    });
+    await batch.commit().catch(()=>{});
+    shifts=ids;
+  }
+}
+
+async function addShift(){
+  const name=document.getElementById('new-shift-name').value.trim();
+  const start=document.getElementById('new-shift-start').value;
+  const end=document.getElementById('new-shift-end').value;
+  if(!name||!start||!end){alert('請填寫班別名稱、開始及結束時間');return;}
+  try{
+    const data={name,start,end,order:shifts.length};
+    const ref=await colShifts.add(data);
+    shifts.push({id:ref.id,...data});
+    document.getElementById('new-shift-name').value='';
+    document.getElementById('new-shift-start').value='';
+    document.getElementById('new-shift-end').value='';
+    renderShiftManage();
+    renderShiftPicker();
+  }catch(e){alert('新增失敗:'+e.message);}
+}
+
+async function removeShift(id){
+  try{
+    await colShifts.doc(id).delete();
+    shifts=shifts.filter(s=>s.id!==id);
+    renderShiftManage();
+    renderShiftPicker();
+  }catch(e){alert('刪除失敗:'+e.message);}
+}
+
+function renderShiftManage(){
+  const el=document.getElementById('shift-manage-list');
+  if(!el)return;
+  if(!shifts.length){el.innerHTML='<div style="padding:10px 12px;font-size:12px;color:var(--text-light)">尚無輪班設定</div>';return;}
+  el.innerHTML=shifts.map(s=>`
+    <div class="shift-item">
+      <span class="shift-item-name">${s.name}</span>
+      <span class="shift-item-time">${s.start} – ${s.end}</span>
+      <button class="abt" onclick="removeShift('${s.id}')">移除</button>
+    </div>`).join('');
+}
+
+function renderShiftPicker(){
+  const picker=document.getElementById('shift-picker');
+  const btns=document.getElementById('shift-btns');
+  if(!picker||!btns||!selDate)return;
+  picker.style.display='block';
+  btns.innerHTML=shifts.map(s=>
+    `<button class="shift-btn" onclick="openNewWithShift('${s.start}','${s.end}')">
+      <span class="shift-btn-name">${s.name}</span>
+      <span class="shift-btn-time">${s.start}–${s.end}</span>
+    </button>`
+  ).join('')+
+  `<button class="shift-btn shift-btn-manual" onclick="openNew()">
+    <span class="shift-btn-name">手動輸入</span>
+    <span class="shift-btn-time">自訂時間</span>
+  </button>`;
+}
+
+function fabClick(){
+  if(!selDate){openNew();return;}
+  // scroll to shift picker
+  const picker=document.getElementById('shift-picker');
+  if(picker&&shifts.length){
+    picker.scrollIntoView({behavior:'smooth',block:'start'});
+  } else {
+    openNew();
+  }
+}
+  // open new appt modal with shift time pre-filled
+  editId=null;isPriv=false;isRO=false;
+  document.getElementById('appt-title').textContent='新增預約';
+  document.getElementById('ro-notice').style.display='none';
+  document.getElementById('appt-save').style.display='';
+  document.getElementById('appt-del').style.display='none';
+  document.getElementById('f-client').value='';
+  setServiceVal('');
+  document.getElementById('f-date').value=selDate||today.toISOString().slice(0,10);
+  document.getElementById('f-start').value=start;
+  document.getElementById('f-end').value=end;
+  renderStaffSel();
+  document.getElementById('f-staff').value=curUser;
+  document.getElementById('f-staff').disabled=curRole!=='admin';
+  document.getElementById('f-note').value='';
+  document.getElementById('priv-tgl').classList.remove('on');
+  setFormRO(false);renderCPicks(0);
+  document.getElementById('appt-modal').style.display='flex';
+}
+
+// ═══════════════════════════════════════════════════
+// FIREBASE: STAFF
+// ═══════════════════════════════════════════════════
+async function loadStaff(){
+  // Load from Firestore; seed defaults if empty
+  const snap=await colStaff.orderBy('order').get().catch(()=>null);
+  if(!snap||snap.empty){
+    // seed default staff
+    const batch=db.batch();
+    DEF_STAFF.forEach((s,i)=>{
+      const ref=colStaff.doc(s.id);
+      batch.set(ref,{name:s.name,pin:s.pin,role:s.role,order:i});
+    });
+    await batch.commit();
+    staffList=DEF_STAFF.map(s=>({...s}));
+  } else {
+    staffList=snap.docs.map(d=>({id:d.id,...d.data()}));
+  }
+}
+
+async function fbSaveStaff(member){
+  // member must have .id
+  const {id,...data}=member;
+  await colStaff.doc(id).set(data,{merge:true});
+}
+
+async function fbDeleteStaff(id){
+  await colStaff.doc(id).delete();
+}
+
+async function fbAddStaff(member){
+  // member = {name,pin,role}
+  const order=staffList.length;
+  const ref=await colStaff.add({...member,order});
+  return ref.id;
+}
+
+// ═══════════════════════════════════════════════════
+// FIREBASE: APPOINTMENTS (real-time)
+// ═══════════════════════════════════════════════════
+function subscribeAppts(){
+  setSyncDot(true);
+  if(unsubAppts)unsubAppts(); // cleanup previous listener
+  unsubAppts=colAppts.onSnapshot(snap=>{
+    appts=snap.docs.map(d=>({id:d.id,...d.data()}));
+    setSyncDot(true);
+    renderCal();
+    if(selDate)showPanel(selDate);
+  },err=>{
+    console.error('Firestore error',err);
+    setSyncDot(false);
+  });
+}
+
+async function fbSaveApptDoc(data){
+  // data has no .id when new
+  if(data.id){
+    const {id,...fields}=data;
+    await colAppts.doc(id).set(fields);
+    return id;
+  } else {
+    const ref=await colAppts.add(data);
+    return ref.id;
+  }
+}
+
+async function fbDeleteApptDoc(id){
+  await colAppts.doc(id).delete();
+}
+
+// Rename: bulk update all appts where staff===oldName
+async function fbRenameStaffInAppts(oldName,newName){
+  const snap=await colAppts.where('staff','==',oldName).get();
+  if(snap.empty)return;
+  const batch=db.batch();
+  snap.docs.forEach(d=>batch.update(d.ref,{staff:newName}));
+  await batch.commit();
+}
+
+function setSyncDot(ok){
+  const el=document.getElementById('sync-dot');
+  if(el){el.className='sync-dot'+(ok?'':' err');el.title=ok?'即時同步中':'同步失敗';}
+}
+
+// ═══════════════════════════════════════════════════
+// STARTUP
+// ═══════════════════════════════════════════════════
+async function init(){
+  try{
+    await Promise.all([loadStaff(), loadShifts()]);
+    document.getElementById('loading-overlay').style.display='none';
+    document.getElementById('lock-wrap').style.display='flex';
+    renderLock();
+  }catch(e){
+    console.error('Init error',e);
+    document.querySelector('.loading-txt').textContent='連線失敗，請重新整理';
+  }
+}
+init();
+
+// ═══════════════════════════════════════════════════
+// LOCK SCREEN
+// ═══════════════════════════════════════════════════
+function renderLock(){
+  document.getElementById('pick-list').innerHTML=staffList.map((s,i)=>`
+    <button class="pick-btn" onclick="selectStaff('${s.id}')">
+      <div class="pick-dot" style="background:${AV[i%AV.length]}"></div>
+      <span class="pick-name">${s.name}</span>
+      <span class="role-pill ${s.role==='admin'?'role-admin':'role-staff'}">${s.role==='admin'?'管理員':'員工'}</span>
+    </button>`).join('');
+  document.getElementById('step-choose').style.display='block';
+  document.getElementById('step-pin').style.display='none';
+}
+
+function selectStaff(sid){
+  const s=staffList.find(x=>x.id===sid);if(!s)return;
+  if(!s.pin){loginAs(s);return;}
+  pinTarget=sid;pinBuf='';
+  document.getElementById('step-choose').style.display='none';
+  document.getElementById('step-pin').style.display='block';
+  document.getElementById('pin-label').textContent=s.name+' 的 PIN 碼';
+  document.getElementById('pin-err').textContent='';
+  renderPinGrid();renderPinDots();
+}
+
+function renderPinGrid(){
+  const keys=['1','2','3','4','5','6','7','8','9','','0','del'];
+  document.getElementById('pin-grid').innerHTML=keys.map(k=>{
+    if(!k)return'<div class="pin-key empty"></div>';
+    if(k==='del')return'<button class="pin-key del" onclick="pinDel()">&#9003;</button>';
+    return'<button class="pin-key" onclick="pinPress(\''+k+'\')">'+k+'</button>';
+  }).join('');
+}
+
+function renderPinDots(err){
+  document.getElementById('pin-dots').innerHTML=[0,1,2,3].map(i=>
+    '<div class="pin-dot'+(pinBuf.length>i?(err?' err':' filled'):'')+'"></div>'
+  ).join('');
+}
+
+function pinPress(d){if(pinBuf.length>=4)return;pinBuf+=d;renderPinDots();if(pinBuf.length===4)setTimeout(verifyPin,120);}
+function pinDel(){pinBuf=pinBuf.slice(0,-1);renderPinDots();document.getElementById('pin-err').textContent='';}
+
+function verifyPin(){
+  const s=staffList.find(x=>x.id===pinTarget);
+  if(s&&s.pin===pinBuf){loginAs(s);}
+  else{renderPinDots(true);document.getElementById('pin-err').textContent='PIN 碼錯誤，請再試一次';setTimeout(()=>{pinBuf='';renderPinDots();},700);}
+}
+
+function backToChoose(){renderLock();}
+
+function loginAs(s){
+  curUser=s.name;curRole=s.role;
+  document.getElementById('lock-wrap').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('fab').style.display='flex';
+  const idx=staffList.findIndex(x=>x.id===s.id);
+  const av=document.getElementById('uavatar');
+  av.style.background=AV[idx%AV.length];av.textContent=s.name.slice(0,1);
+  document.getElementById('unm').textContent=s.name;
+  const rp=document.getElementById('urole');
+  rp.textContent=s.role==='admin'?'管理員':'員工';
+  rp.className='role-pill '+(s.role==='admin'?'role-admin':'role-staff');
+  // start real-time listener
+  subscribeAppts();
+  renderCal();
+  const ds=today.toISOString().slice(0,10);
+  selDate=ds;clickDay(ds);
+}
+
+function logout(){
+  if(unsubAppts){unsubAppts();unsubAppts=null;}
+  curUser=null;curRole=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('fab').style.display='none';
+  document.getElementById('lock-wrap').style.display='flex';
+  renderLock();
+}
+
+// ═══════════════════════════════════════════════════
+// STAFF MANAGEMENT
+// ═══════════════════════════════════════════════════
+function openMgr(){
+  if(curRole!=='admin'){alert('只有管理員可以管理成員名單');return;}
+  renderManageList();
+  renderShiftManage();
+  document.getElementById('mgr-modal').style.display='flex';
+}
+function closeMgr(){
+  document.getElementById('mgr-modal').style.display='none';
+  updateFilter();renderCal();if(selDate)showPanel(selDate);
+}
+function renderManageList(){
+  document.getElementById('staff-manage-list').innerHTML=staffList.map((s,i)=>`
+    <div class="si">
+      <div class="si-dot" style="background:${AV[i%AV.length]}"></div>
+      <span class="si-nm">${s.name}</span>
+      <span class="role-pill ${s.role==='admin'?'role-admin':'role-staff'}">${s.role==='admin'?'管理員':'員工'}</span>
+      <span class="si-pin">${s.pin?'●●●●':'無PIN'}</span>
+      <button class="abt" onclick="openRename('${s.id}')">改名</button>
+      <button class="abt" onclick="toggleRole('${s.id}')">${s.role==='admin'?'降員工':'升管理員'}</button>
+      <button class="abt" onclick="openChpin('${s.id}')">改PIN</button>
+      <button class="abt" onclick="removeStaff('${s.id}')">移除</button>
+    </div>`).join('');
+}
+
+function toggleRole(sid){
+  const s=staffList.find(x=>x.id===sid);if(!s)return;
+  if(s.role==='admin'&&staffList.filter(x=>x.role==='admin').length<=1){alert('至少需保留一位管理員');return;}
+  s.role=s.role==='admin'?'staff':'admin';
+  fbSaveStaff(s).then(()=>renderManageList()).catch(e=>alert('儲存失敗:'+e.message));
+}
+
+async function addStaff(){
+  const name=document.getElementById('new-nm').value.trim();
+  const pin=document.getElementById('new-pin').value.trim();
+  const role=document.getElementById('new-role').value;
+  if(!name){alert('請輸入姓名');return;}
+  if(staffList.find(s=>s.name===name)){alert('已有此名稱');return;}
+  if(pin&&!/^\d{4}$/.test(pin)){alert('PIN 須為 4 位數字');return;}
+  try{
+    const newId=await fbAddStaff({name,pin:pin||'',role});
+    staffList.push({id:newId,name,pin:pin||'',role});
+    document.getElementById('new-nm').value='';
+    document.getElementById('new-pin').value='';
+    renderManageList();
+  }catch(e){alert('新增失敗:'+e.message);}
+}
+
+async function removeStaff(sid){
+  if(staffList.find(x=>x.id===sid)?.name===curUser){alert('無法移除目前登入帳號');return;}
+  if(staffList.length<=1){alert('至少需保留一位成員');return;}
+  const s=staffList.find(x=>x.id===sid);
+  if(s&&s.role==='admin'&&staffList.filter(x=>x.role==='admin').length<=1){alert('至少需保留一位管理員');return;}
+  try{
+    await fbDeleteStaff(sid);
+    staffList=staffList.filter(x=>x.id!==sid);
+    renderManageList();
+  }catch(e){alert('移除失敗:'+e.message);}
+}
+
+// ─── RENAME ───────────────────────────────────────
+function openRename(sid){
+  const s=staffList.find(x=>x.id===sid);if(!s)return;
+  renameTarget=sid;
+  document.getElementById('rename-title').textContent=s.name+' — 更改名稱';
+  document.getElementById('rename-input').value=s.name;
+  document.getElementById('rename-err').textContent='';
+  document.getElementById('rename-modal').style.display='flex';
+}
+function closeRename(){document.getElementById('rename-modal').style.display='none';}
+async function saveRename(){
+  const s=staffList.find(x=>x.id===renameTarget);if(!s)return;
+  const newName=document.getElementById('rename-input').value.trim();
+  if(!newName){document.getElementById('rename-err').textContent='名稱不能為空';return;}
+  if(newName!==s.name&&staffList.find(x=>x.name===newName)){document.getElementById('rename-err').textContent='已有此名稱';return;}
+  if(newName===s.name){closeRename();return;}
+  const oldName=s.name;
+  try{
+    s.name=newName;
+    await fbSaveStaff(s);
+    // bulk update appts in Firestore
+    await fbRenameStaffInAppts(oldName,newName);
+    // update local appts too (onSnapshot will also fire)
+    appts=appts.map(a=>a.staff===oldName?{...a,staff:newName}:a);
+    if(curUser===oldName){
+      curUser=newName;
+      document.getElementById('unm').textContent=newName;
+      document.getElementById('uavatar').textContent=newName.slice(0,1);
+    }
+    closeRename();renderManageList();
+    updateFilter();renderCal();if(selDate)showPanel(selDate);
+  }catch(e){document.getElementById('rename-err').textContent='儲存失敗:'+e.message;}
+}
+
+// ─── CHPIN ────────────────────────────────────────
+function openChpin(sid){
+  chpinTarget=sid;
+  const s=staffList.find(x=>x.id===sid);
+  document.getElementById('chpin-title').textContent=(s?s.name:'')+' — 修改 PIN';
+  document.getElementById('chpin-old').value='';
+  document.getElementById('chpin-new').value='';
+  document.getElementById('chpin-err').textContent='';
+  document.getElementById('chpin-modal').style.display='flex';
+}
+function closeChpin(){document.getElementById('chpin-modal').style.display='none';}
+async function saveChpin(){
+  const s=staffList.find(x=>x.id===chpinTarget);if(!s)return;
+  const op=document.getElementById('chpin-old').value.trim();
+  const np=document.getElementById('chpin-new').value.trim();
+  if(s.pin&&op!==s.pin){document.getElementById('chpin-err').textContent='目前 PIN 不正確';return;}
+  if(np&&!/^\d{4}$/.test(np)){document.getElementById('chpin-err').textContent='新 PIN 須為 4 位數字';return;}
+  try{
+    s.pin=np;
+    await fbSaveStaff(s);
+    closeChpin();renderManageList();
+  }catch(e){document.getElementById('chpin-err').textContent='儲存失敗:'+e.message;}
+}
+
+// ═══════════════════════════════════════════════════
+// FILTER
+// ═══════════════════════════════════════════════════
+function updateFilter(){
+  document.getElementById('sf-wrap').innerHTML=[
+    '<span class="sf-chip'+(actStaff==='all'?' active':'')+'" onclick="filterStaff(\'all\')">全部</span>',
+    ...staffList.map(s=>'<span class="sf-chip'+(actStaff===s.name?' active':'')+'" onclick="filterStaff(\''+s.name+'\')">'+s.name+'</span>'),
+    curRole==='admin'?'<button class="mgr-btn" onclick="openMgr()">管理</button>':'',
+  ].join('');
+}
+function filterStaff(s){actStaff=s;updateFilter();renderCal();if(selDate)showPanel(selDate);}
+
+// ═══════════════════════════════════════════════════
+// CALENDAR
+// ═══════════════════════════════════════════════════
+function changeMonth(d){
+  curM+=d;if(curM>11){curM=0;curY++;}if(curM<0){curM=11;curY--;}renderCal();
+}
+function renderCal(){
+  document.getElementById('mo-lbl').textContent=curY+' . '+String(curM+1).padStart(2,'0');
+  const first=new Date(curY,curM,1);
+  // Convert Sunday=0 to Monday-first: Mon=0,Tue=1,...,Sun=6
+  const rawDay=first.getDay(); // 0=Sun,1=Mon,...,6=Sat
+  const startCol=(rawDay+6)%7; // Mon-first offset
+  const dim=new Date(curY,curM+1,0).getDate();
+  const pd=new Date(curY,curM,0).getDate();
+  let cells=[];
+  for(let i=startCol-1;i>=0;i--)cells.push({day:pd-i,cur:false,m:curM===0?11:curM-1,y:curM===0?curY-1:curY});
+  for(let d=1;d<=dim;d++)cells.push({day:d,cur:true,m:curM,y:curY});
+  let ex=1;while(cells.length%7!==0)cells.push({day:ex++,cur:false,m:curM===11?0:curM+1,y:curM===11?curY+1:curY});
+  document.getElementById('cal-grid').innerHTML=cells.map(c=>{
+    const ds=c.y+'-'+String(c.m+1).padStart(2,'0')+'-'+String(c.day).padStart(2,'0');
+    const isT=c.cur&&c.day===today.getDate()&&c.m===today.getMonth()&&c.y===today.getFullYear();
+    const isSel=selDate===ds;
+    const dow=new Date(c.y,c.m,c.day).getDay(); // 0=Sun
+    // In Mon-first layout: col0=Mon...col5=Sat,col6=Sun
+    const colIdx=(dow+6)%7;
+    const isSat=colIdx===5;
+    const isSun=colIdx===6;
+    const nc=isSun?'day-num sun':isSat?'day-num sat':'day-num';
+    const da=appts.filter(a=>a.date===ds&&(actStaff==='all'||a.staff===actStaff)&&canSee(a)).sort((a,b)=>a.start.localeCompare(b.start));
+    const chips=da.slice(0,2).map(a=>'<div class="ac" style="background:'+COLORS[a.color].bg+';color:'+COLORS[a.color].text+'">'+a.start+' '+a.client+'</div>').join('');
+    const more=da.length>2?'<div class="ac-more">+'+(da.length-2)+'</div>':'';
+    const ni=isT?'<div class="dn-inner">'+c.day+'</div>':c.day;
+    return'<div class="day-cell'+(c.cur?'':' other')+(isT?' today':'')+(isSel?' sel':'')+'" onclick="clickDay(\''+ds+'\')">'
+      +'<div class="'+nc+'">'+ni+'</div>'+chips+more+'</div>';
+  }).join('');
+  updateFilter();
+}
+function clickDay(ds){selDate=ds;renderCal();showPanel(ds);renderShiftPicker();}
+function showPanel(ds){
+  const p=ds.split('-');
+  document.getElementById('panel-title').textContent=parseInt(p[1])+' 月 '+parseInt(p[2])+' 日';
+  const da=appts.filter(a=>a.date===ds&&(actStaff==='all'||a.staff===actStaff)&&canSee(a))
+               .sort((a,b)=>a.start.localeCompare(b.start));
+  const list=document.getElementById('appt-list');
+  if(!da.length){list.innerHTML='<div class="empty-st">今日無預約</div>';return;}
+  list.innerHTML=da.map(a=>{
+    const col=COLORS[a.color];
+    const pb=a.private?'<span class="priv-badge">私人</span>':'';
+    const ed=canEdit(a);
+    return'<div class="appt-card">'
+      +'<div class="a-bar" style="background:'+col.hex+'"></div>'
+      +'<div class="a-info">'
+        +'<div class="a-name">'+a.client+pb+'<span class="staff-sm">'+a.staff+'</span></div>'
+        +'<div class="a-meta">'+a.start+' – '+a.end+(a.service?' &nbsp;·&nbsp; '+a.service:'')+(a.note?' &nbsp;·&nbsp; '+a.note:'')+'</div>'
+      +'</div>'
+      +'<div class="a-acts">'
+        +'<button class="ic-btn" onclick="openEdit(\''+a.id+'\')" title="'+(ed?'編輯':'查看')+'">&#9998;</button>'
+        +'<button class="ic-btn del" onclick="delAppt(\''+a.id+'\')">&#10005;</button>'
+      +'</div></div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// SERVICE SELECTOR
+// ═══════════════════════════════════════════════════
+function renderSvcCats(activeCat){
+  document.getElementById('svc-cats').innerHTML=SVC_KEYS.map(k=>
+    '<span class="svc-cat'+(activeCat===k?' active':'')+'" onclick="pickCat(\''+k+'\')">'+k+'</span>'
+  ).join('')+'<span class="svc-cat'+(activeCat==='自行輸入'?' active':'')+'" onclick="pickCat(\'自行輸入\')">自行輸入</span>';
+}
+function pickCat(cat){
+  selCat=cat;renderSvcCats(cat);
+  document.getElementById('svc-custom').style.display=cat==='自行輸入'?'block':'none';
+  if(cat==='自行輸入'){document.getElementById('f-custom-svc').value='';document.getElementById('f-custom-svc').focus();}
+}
+function getServiceVal(){
+  if(!selCat)return'';
+  if(selCat==='自行輸入')return document.getElementById('f-custom-svc').value.trim();
+  return selCat;
+}
+function setServiceVal(val){
+  selCat=null;document.getElementById('svc-custom').style.display='none';
+  if(!val){renderSvcCats(null);return;}
+  if(SVC_KEYS.includes(val)){selCat=val;renderSvcCats(val);}
+  else{selCat='自行輸入';renderSvcCats('自行輸入');document.getElementById('svc-custom').style.display='block';document.getElementById('f-custom-svc').value=val;}
+}
+
+// ═══════════════════════════════════════════════════
+// APPT MODAL
+// ═══════════════════════════════════════════════════
+function renderStaffSel(){
+  document.getElementById('f-staff').innerHTML=staffList.map(s=>'<option value="'+s.name+'">'+s.name+'</option>').join('');
+}
+function renderCPicks(sel){
+  selColor=sel;
+  document.getElementById('cpicks').innerHTML=COLORS.map((c,i)=>
+    '<div class="cpick'+(i===sel?' sel':'')+(isRO?' ro':'')+'" style="background:'+c.hex+'" title="'+c.label+'" onclick="pickColor('+i+')"></div>'
+  ).join('');
+}
+function pickColor(i){if(isRO)return;selColor=i;renderCPicks(i);}
+function togglePriv(){if(isRO)return;isPriv=!isPriv;document.getElementById('priv-tgl').classList.toggle('on',isPriv);}
+function setFormRO(ro){
+  isRO=ro;
+  ['f-client','f-date','f-start','f-end','f-note','f-custom-svc'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.disabled=ro;
+  });
+  document.getElementById('f-staff').disabled=ro||curRole!=='admin';
+  document.querySelectorAll('.svc-cat').forEach(el=>el.style.pointerEvents=ro?'none':'');
+  const pt=document.getElementById('priv-tgl');
+  pt.disabled=ro;pt.style.opacity=ro?'0.4':'1';
+}
+function openNew(){
+  editId=null;isPriv=false;isRO=false;
+  document.getElementById('appt-title').textContent='新增預約';
+  document.getElementById('ro-notice').style.display='none';
+  document.getElementById('appt-save').style.display='';
+  document.getElementById('appt-del').style.display='none';
+  document.getElementById('f-client').value='';
+  setServiceVal('');
+  document.getElementById('f-date').value=selDate||today.toISOString().slice(0,10);
+  document.getElementById('f-start').value='10:00';
+  document.getElementById('f-end').value='11:00';
+  renderStaffSel();
+  document.getElementById('f-staff').value=curUser;
+  document.getElementById('f-staff').disabled=curRole!=='admin';
+  document.getElementById('f-note').value='';
+  document.getElementById('priv-tgl').classList.remove('on');
+  setFormRO(false);renderCPicks(0);
+  document.getElementById('appt-modal').style.display='flex';
+}
+function openEdit(id){
+  const a=appts.find(x=>x.id===id);if(!a)return;
+  const ed=canEdit(a);
+  editId=ed?id:null;isPriv=a.private;isRO=!ed;
+  document.getElementById('appt-title').textContent=ed?'編輯預約':'查看預約';
+  document.getElementById('ro-notice').style.display=ed?'none':'flex';
+  document.getElementById('appt-save').style.display=ed?'':'none';
+  document.getElementById('appt-del').style.display=ed&&editId?'':'none';
+  document.getElementById('f-client').value=a.client;
+  setServiceVal(a.service);
+  document.getElementById('f-date').value=a.date;
+  document.getElementById('f-start').value=a.start;
+  document.getElementById('f-end').value=a.end;
+  renderStaffSel();
+  document.getElementById('f-staff').value=a.staff;
+  document.getElementById('f-note').value=a.note;
+  document.getElementById('priv-tgl').classList.toggle('on',a.private);
+  setFormRO(!ed);renderCPicks(a.color);
+  document.getElementById('appt-modal').style.display='flex';
+}
+function closeAppt(){document.getElementById('appt-modal').style.display='none';}
+
+async function saveAppt(){
+  if(isRO)return;
+  const client=document.getElementById('f-client').value.trim();
+  const date=document.getElementById('f-date').value;
+  if(!client||!date){alert('請填寫客人姓名和日期');return;}
+  const staffVal=curRole==='admin'?document.getElementById('f-staff').value:curUser;
+  const data={
+    client,
+    service:getServiceVal(),
+    date,
+    start:document.getElementById('f-start').value,
+    end:document.getElementById('f-end').value,
+    staff:staffVal,
+    color:selColor,
+    note:document.getElementById('f-note').value.trim(),
+    private:isPriv,
+  };
+  try{
+    if(editId){
+      // update existing doc
+      await colAppts.doc(editId).set(data);
+    } else {
+      // add new doc
+      await colAppts.add(data);
+    }
+    closeAppt();
+    // onSnapshot will refresh appts automatically
+  }catch(e){alert('儲存失敗:'+e.message);}
+}
+
+// ═══════════════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════════════
+function delAppt(id){
+  const a=appts.find(x=>x.id===id);
+  if(!a)return;
+  if(!canEdit(a)){
+    document.getElementById('del-msg').textContent='您沒有刪除此預約的權限。';
+    pendingDelId=null;
+    document.getElementById('del-modal').style.display='flex';
+    return;
+  }
+  pendingDelId=id;
+  document.getElementById('del-msg').textContent='確定要刪除「'+a.client+'」的預約？此動作無法復原。';
+  document.getElementById('del-modal').style.display='flex';
+}
+function deleteFromModal(){
+  if(!editId)return;
+  closeAppt();
+  delAppt(editId);
+}
+function closeDelModal(){
+  document.getElementById('del-modal').style.display='none';
+  pendingDelId=null;
+}
+async function confirmDel(){
+  if(!pendingDelId){closeDelModal();return;}
+  try{
+    await fbDeleteApptDoc(pendingDelId);
+    closeDelModal();
+    // onSnapshot will refresh appts automatically
+  }catch(e){alert('刪除失敗:'+e.message);}
+}
+</script>
+</body>
+</html>
